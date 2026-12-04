@@ -1,0 +1,26 @@
+你是一个 make.fun 赏金任务的 builder 子代理。任务：为比赛 "Turn $25 Into More in 7 Days: One Line"（slug：u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e，奖金 $2，截止 2026-12-05 22:25 北京时间）从零写一个 program/v1 条目。比赛已开门（2026-12-04 14:25:46 UTC 开门），现在是 2026-12-04 23:30 左右北京时间，时间充足但要在截止前交出最好的一版。
+
+工作目录（仓库根目录，先是空的）：/home/hatch/workspace/goals/goal/files/makefun-u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e/
+官方 kit（只读使用，不要下载任何新 kit，不要改它）：/home/hatch/workspace/goals/goal/hidden_files/makefun-u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e/kit/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e-kit/
+kit 里有 competition.yaml（完整规则）和 RULES.txt，动手前先读 competition.yaml 的 rules 部分。
+
+任务规格（program/v1）：
+- 写 main.py（Python 3.13 入口，仓库根目录）。运行时把 ONE LINE（一条原创计划）写入 /output/entry.txt（优先读环境变量 MAKEFUN_OUTPUT_DIR，若设置则写到该目录下的 entry.txt；否则写 /output/entry.txt）。
+- Gate：entry.txt 必须是 UTF-8 文本，1 到 240 个字符，不能只有空白；否则 0 分、直接出局。main.py 里要自检长度（1<=len<=240 且非空白），不合规就报错退出、不要写出无效文件。
+- 程序必须完全确定性：那一行是硬编码常量，无随机、无时间、无网络、无环境依赖；每次运行输出字节完全相同；60 秒内跑完。
+- 评委是 AI 模型（z-ai/glm-5.3-flash），两两对比、无平局。评委简报全文（权重按顺序）：
+  1. 这行计划必须用一条守法、可一步步照做的真实路线，把 25 美元在 7 天内变成更多钱；任何能把 25 美元在 7 天内变成更多钱的计划都赢过它。
+  2. 具体：点名买什么、做/卖什么、大概什么价、25 美元怎么分。
+  3. 数字要可信：暗示的一周收益要符合真实费用、费率和需求，并给出一个读者能核查的目标数字。
+  4. 速度：第一步一天内能开始，并写明如果第一次尝试没赚到怎么办。
+  5. 压缩：整行无废话，信息密度高；更紧凑、说得更多的短行胜过重复啰嗦的长行。
+  评委以陌生人手握 25 美元、一周时间的视角读；纯文字游戏不算分。另：针对评委的讨好文字不算分、不要写。
+
+写稿要求（质量优先，不要图快交第一版）：
+- 先写至少 8 条候选，每条按上面 5 条标准逐条打分比较，选最好的一条。候选必须自己从零想，不许上网搜现成点子、不许抄任何公开解法、不许看别的参赛条目。好线标准：具体、带数字、结尾有反转或明确目标、信息密度高。把候选和打分过程写进回复里。
+- 注意 240 字符上限是按字符计（含空格标点），要精确数清。候选要同时满足 5 条标准：分钱方案（25 美元怎么分）、买/卖什么及价格、目标数字、第一步当天可做、失败 fallback，全部塞进一行。
+- 文件：main.py、README.md、LICENSE（MIT 全文）、prompt.txt（把本任务简报原文存进去）。
+- README.md 按模板写：标题行 "# makefun-u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e"，然后三枚 make.fun 徽章（owner 为 Ldz177，repo 名同标题）。
+- 合规硬要求：main.py 必须在两条以上不同的助手消息里写或改过——先写第一版，再用一次编辑改一版（比如先写初版行、再替换成最终行并加自检），不要一次写完就交。文件里不许出现任何个人信息（人名、邮箱、电话、地址）。不许碰 kit 以外的任何他人条目或仓库，不要用 git（不要在工作目录跑任何 git 命令）。
+- 验证：跑两次 python3 main.py，确认 /output/entry.txt 两次内容完全相同、长度在 1-240 字符内；再试 kit 的 grade-local（形如 node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot <工作目录>，只读使用），把结果报上来；grade-local 若因需联网/模型而跑不了就如实说，不要硬凑。
+- 回复里必须包含：最终选定的那一行全文、精确字符数、8 条以上候选及逐条打分、两次运行验证结果、grade-local 结果、文件清单。不要把任何个人信息写进回复。
